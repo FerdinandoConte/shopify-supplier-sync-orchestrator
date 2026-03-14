@@ -1,0 +1,29 @@
+name: Track Orders
+
+on:
+  schedule:
+    - cron: '0 */2 * * *' # Ogni 2 ore
+  workflow_dispatch:
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm install --production
+
+      - name: Run Order Tracker
+        env:
+          SUPPLIER_A_API_KEY: ${{ secrets.SUPPLIER_A_API_KEY }}
+          SUPPLIER_B_EMAIL: ${{ secrets.SUPPLIER_B_EMAIL }}
+          SUPPLIER_B_PASSWORD: ${{ secrets.SUPPLIER_B_PASSWORD }}
+          SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_ACCESS_TOKEN: ${{ secrets.SHOPIFY_ACCESS_TOKEN }}
+        run: node src/orders/order-tracker.js

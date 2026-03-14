@@ -1,0 +1,75 @@
+{
+    "_schema": {
+        "description": "Retail selling prices for dropshipping products",
+        "fields": {
+            "sku": "Product SKU code (as provided by supplier)",
+            "selling_price": "Retail selling price in EUR on Shopify",
+            "min_margin": "Minimum acceptable margin in EUR (triggers alert if below)",
+            "notes": "Optional free-text notes"
+        },
+        "how_to_edit": "Edit this file on GitHub.com \u2192 pencil icon \u2192 Commit changes",
+        "important": "If a product has no entry here, the default markup will be applied (1.5x = +50%)"
+    },
+    "products": [
+        {
+            "sku": "BRAND-A-001-BLK",
+            "selling_price": 149.99,
+            "min_margin": 40,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-001-WHT",
+            "selling_price": 149.99,
+            "min_margin": 40,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-002-RED",
+            "selling_price": 129.99,
+            "min_margin": 35,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-002-BLU",
+            "selling_price": 129.99,
+            "min_margin": 35,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-003-GRY",
+            "selling_price": 159.99,
+            "min_margin": 45,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-101-BLK",
+            "selling_price": 189.99,
+            "min_margin": 50,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-101-WHT",
+            "selling_price": 189.99,
+            "min_margin": 50,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-102-GRN",
+            "selling_price": 169.99,
+            "min_margin": 45,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-102-RED",
+            "selling_price": 169.99,
+            "min_margin": 45,
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-103-BLK",
+            "selling_price": 199.99,
+            "min_margin": 55,
+            "notes": ""
+        }
+    ]
+}

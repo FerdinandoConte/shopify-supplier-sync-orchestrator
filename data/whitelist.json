@@ -1,0 +1,85 @@
+{
+    "_schema": {
+        "description": "Approved product whitelist for dropshipping sync",
+        "fields": {
+            "sku": "Product SKU code (as it appears from the supplier)",
+            "name": "Product name (for reference only, not used by the code)",
+            "active": "YES = available for sale, NO = suspended",
+            "preferred_supplier": "supplier_a or supplier_b (optional, leave empty for auto-select)",
+            "notes": "Optional free-text notes"
+        },
+        "how_to_edit": "Edit this file on GitHub.com \u2192 pencil icon \u2192 Commit changes"
+    },
+    "products": [
+        {
+            "sku": "BRAND-A-001-BLK",
+            "name": "Brand A Sneaker - Black",
+            "active": "YES",
+            "preferred_supplier": "supplier_a",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-001-WHT",
+            "name": "Brand A Sneaker - White",
+            "active": "YES",
+            "preferred_supplier": "supplier_a",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-002-RED",
+            "name": "Brand A Runner - Red",
+            "active": "YES",
+            "preferred_supplier": "supplier_a",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-002-BLU",
+            "name": "Brand A Runner - Blue",
+            "active": "YES",
+            "preferred_supplier": "supplier_a",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-A-003-GRY",
+            "name": "Brand A Classic - Grey",
+            "active": "YES",
+            "preferred_supplier": "supplier_a",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-101-BLK",
+            "name": "Brand B High Top - Black",
+            "active": "YES",
+            "preferred_supplier": "supplier_b",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-101-WHT",
+            "name": "Brand B High Top - White",
+            "active": "YES",
+            "preferred_supplier": "supplier_b",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-102-GRN",
+            "name": "Brand B Low - Green",
+            "active": "YES",
+            "preferred_supplier": "supplier_b",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-102-RED",
+            "name": "Brand B Low - Red",
+            "active": "YES",
+            "preferred_supplier": "supplier_b",
+            "notes": ""
+        },
+        {
+            "sku": "BRAND-B-103-BLK",
+            "name": "Brand B Pro - Black",
+            "active": "YES",
+            "preferred_supplier": "supplier_b",
+            "notes": ""
+        }
+    ]
+}

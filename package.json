@@ -1,0 +1,37 @@
+{
+  "name": "shopify-inventory-sync",
+  "version": "1.0.0",
+  "description": "Automated multi-supplier inventory synchronization with Shopify via REST API integrations",
+  "main": "src/sync-orchestrator.js",
+  "scripts": {
+    "sync": "node src/sync-orchestrator.js",
+    "sync:dry-run": "DRY_RUN=true node src/sync-orchestrator.js --dry-run",
+    "sync:live": "node src/sync-orchestrator.js --live",
+    "lint": "eslint src/ tests/",
+    "test": "node tests/run-all.js"
+  },
+  "keywords": [
+    "shopify",
+    "inventory",
+    "sync",
+    "automation",
+    "dropshipping",
+    "ecommerce",
+    "api-integration"
+  ],
+  "author": "Ferdinando Conte <https://github.com/FerdinandoConte>",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.6.1",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FerdinandoConte/shopify-inventory-sync"
+  },
+  "homepage": "https://github.com/FerdinandoConte/shopify-inventory-sync#readme"
+}

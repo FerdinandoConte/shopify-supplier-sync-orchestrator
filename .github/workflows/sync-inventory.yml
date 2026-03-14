@@ -1,0 +1,48 @@
+name: Inventory Sync
+
+on:
+  schedule:
+    - cron: '30 */4 * * *' # Ogni 4 ore al minuto 30
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modalità sync'
+        required: true
+        default: 'live'
+        type: choice
+        options:
+          - dry-run
+          - live
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm install --production
+
+      - name: Run Sync
+        env:
+          # Fornitori
+          SUPPLIER_A_API_KEY: ${{ secrets.SUPPLIER_A_API_KEY }}
+          SUPPLIER_B_EMAIL: ${{ secrets.SUPPLIER_B_EMAIL }}
+          SUPPLIER_B_PASSWORD: ${{ secrets.SUPPLIER_B_PASSWORD }}
+          # Shopify
+          SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_ACCESS_TOKEN: ${{ secrets.SHOPIFY_ACCESS_TOKEN }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'live' }}"
+          if [ "$MODE" = "live" ]; then
+            echo "🚀 Running LIVE sync..."
+            node src/sync-orchestrator.js --live
+          else
+            echo "🧪 Running DRY-RUN sync..."
+            node src/sync-orchestrator.js --dry-run
+          fi

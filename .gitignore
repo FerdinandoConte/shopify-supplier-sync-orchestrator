@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+.env.local
+google-credentials.json
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Runtime artifacts
+*.json.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
