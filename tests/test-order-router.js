@@ -93,7 +93,7 @@ async function runTests() {
     // Setup Router con Mock
     const supplier_a = createMockSupplier('Supplier A', MOCK_SUPPLIER_A_PRODUCTS);
     const supplier_b = createMockSupplier('Supplier B', MOCK_SUPPLIER_B_PRODUCTS);
-    const router = new OrderRouter({ supplier_a, turum, shopify: MOCK_SHOPIFY, notifier: mockNotifier });
+    const router = new OrderRouter({ supplier_a, supplier_b, shopify: MOCK_SHOPIFY, notifier: mockNotifier });
 
     const baseOrder = {
         id: 999,

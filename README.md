@@ -19,24 +19,24 @@ The system was built for a **footwear reselling business** and handles the full 
 | Feature | Description |
 |---|---|
 | **Multi-supplier support** | Pluggable architecture for any number of REST API suppliers |
-| **Automated sync** | GitHub Actions cron job, runs every 6 hours (configurable) |
+| **Automated sync** | GitHub Actions cron job, runs every 4 hours (configurable) |
 | **Smart order routing** | Automatically routes Shopify orders to the correct supplier |
 | **Dynamic supplier scoring** | Selects the best supplier per SKU based on price and reliability |
 | **Whitelist filtering** | Only syncs pre-approved products (configured via JSON file) |
 | **Stock depth filtering** | Skips products that don't meet minimum size/quantity thresholds |
 | **Flexible pricing** | Retail prices configured via a versioned JSON file in the repository |
 | **Dry-run mode** | Full simulation of the pipeline without writing to Shopify |
-| **Comprehensive tests** | 20+ test files covering all critical business logic |
+| **Comprehensive tests** | 13 test suites covering all critical business logic |
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-shopify-inventory-sync/
+shopify-supplier-sync-orchestrator/
 ├── .github/
 │   └── workflows/
-│       ├── sync-inventory.yml        # Scheduled product sync (every 6h)
+│       ├── sync-inventory.yml        # Scheduled product sync (every 4h)
 │       └── track-orders.yml          # Order status polling
 │
 ├── src/
@@ -62,6 +62,7 @@ shopify-inventory-sync/
 │   ├── pricing/
 │   │   ├── json-loader.js            # Static pricing from JSON files
 │   │   ├── price-tracker.js          # Price history and change detection
+│   │   └── pricing-engine.js         # Margin and retail price calculation
 │   │
 │   ├── sizing/
 │   │   └── size-converter.js         # EU/US/UK size normalization
@@ -70,7 +71,7 @@ shopify-inventory-sync/
 │   │   └── dynamic-supplier-score.js # Supplier selection algorithm
 │   │
 │
-├── tests/                            # 20+ unit and integration tests
+├── tests/                            # 13 unit and integration test suites
 ├── data/
 │   ├── pricing.json                  # Static pricing rules
 │   └── whitelist.json                # Approved SKUs list
@@ -108,8 +109,8 @@ Each execution runs the following steps in sequence:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/FerdinandoConte/shopify-inventory-sync.git
-cd shopify-inventory-sync
+git clone https://github.com/FerdinandoConte/shopify-supplier-sync-orchestrator.git
+cd shopify-supplier-sync-orchestrator
 npm install
 ```
 
@@ -135,9 +136,9 @@ This simulates the full pipeline — fetching, filtering, scoring — without wr
 1. Push the repository to GitHub (keep it **private** to protect your credentials)
 2. Go to **Settings → Secrets and variables → Actions**
 3. Add all required secrets (see below)
-4. The sync workflow will run automatically every 6 hours
+4. The sync workflow will run automatically every 4 hours
 
-To trigger manually: **Actions → Sync Inventory → Run workflow**
+To trigger manually: **Actions → Inventory Sync → Run workflow**
 
 ---
 
@@ -229,7 +230,7 @@ npm test
 
 # Run individual test suites
 node tests/test-supplier-a.js
-node tests/test-supplier-b.js
+node tests/test-supplier-b-order.js
 node tests/test-order-router.js
 node tests/test-scoring.js
 node tests/test-filters.js

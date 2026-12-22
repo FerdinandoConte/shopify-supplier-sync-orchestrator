@@ -18,9 +18,9 @@ class OrderRouter {
      * @param {import('../suppliers/supplier-b')} dependencies.supplier_b
      * @param {import('../shopify-api')} dependencies.shopify
          */
-    constructor({ supplier_a, turum, shopify, notifier }) {
-        this.supplier_a = jkn;
-        this.supplier_b = turum;
+    constructor({ supplier_a, supplier_b, jkn, turum, shopify, notifier }) {
+        this.supplier_a = supplier_a || jkn;
+        this.supplier_b = supplier_b || turum;
         this.shopify = shopify;
         this.notifier = notifier;
     }
